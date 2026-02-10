@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shop | YM Equestrian</title>
+  <meta name="description" content="Shop airbag cartridges and solutions. Search, filter, and order via WhatsApp."/>
+  <meta property="og:title" content="Shop | YM Equestrian"/>
+  <meta property="og:description" content="Shop airbag cartridges and solutions. Search, filter, and order via WhatsApp."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="favicon.svg"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bgFX" aria-hidden="true">
+  <div class="blob"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<div class="topbar">
+  <div class="navwrap">
+    <div class="brand">
+      <img class="logoImg" src="assets/logo.png" alt="YM Equestrian logo">
+      <div>
+        <div class="brandTitle">YM Equestrian</div>
+        <div class="brandSub">Bold. Be Safe. Be YM.</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a data-nav href="index.html">Home</a>
+      <a data-nav href="shop.html">Shop</a>
+      <a data-nav href="categories.html">Categories</a>
+      <a data-nav href="about.html">About</a>
+      <a data-nav href="contact.html">Contact</a>
+      <div class="socialRow" id="socialTop"></div>
+      <button class="btn pill" id="langToggle">EN / عربي</button>
+      <button class="btn pill" id="themeToggle">Dark / Light</button>
+      <button class="btn pill" id="cartOpen">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </div>
+</div>
+
+<div class="promo" id="urgency">
+  <div class="promoIn">
+    <span>🔥 Limited stock this week — order early to reserve</span>
+    <span>✨ Delivery all over Egypt 🇪🇬</span>
+    <span>⚡ Fast WhatsApp confirmation</span>
+    <span>🛡️ Bold. Be Safe. Be YM.</span>
+  </div>
+</div>
+
+<main class="container pageFade">
+  <section class="hero">
+    <h1>Shop</h1>
+    <p>Search and filter products. Add to cart and checkout on WhatsApp.</p>
+    <div class="heroRow">
+      <input id="q" class="input" placeholder="Search (cartridge, saline, ringer...)"/>
+      <select id="cat" class="select"></select>
+      <a data-nav class="btn" href="categories.html">Open categories</a>
+    </div>
+  </section>
+
+  <div id="shopSkeleton" class="skeletonGrid">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+
+  <section class="grid" id="shopGrid"></section>
+</main>
+<!-- CART DRAWER -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawerHead">
+    <div>
+      <div class="drawerTitle">Your Cart</div>
+      <div class="drawerSub">Checkout via WhatsApp</div>
+    </div>
+    <button class="btn" id="cartClose">Close</button>
+  </div>
+  <div class="drawerBody" id="cartBody"></div>
+  <div class="drawerFoot">
+    <div class="totalRow">
+      <div class="note">Total</div>
+      <div class="totalVal" id="cartTotal">EGP 0</div>
+    </div>
+    <input class="input" id="custName" placeholder="Your name (optional)"/>
+    <select class="select" id="custPay"><option value="">Payment method (choose)</option><option>Cash on Delivery</option><option>InstaPay / Transfer</option><option>Vodafone Cash</option></select>
+    <select class="select" id="custCity"><option value="">Delivery city (choose)</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Delta</option><option>Upper Egypt</option><option>Other</option></select>
+    <div class="note" id="deliveryInfo">Delivery: choose a city to see time & price estimate.</div>
+    <input class="input" id="custPhone" placeholder="Phone / WhatsApp (optional)"/>
+    <input class="input" id="custOrderPhoto" type="file" accept="image/*"/>
+    <div class="note">Tip: WhatsApp can’t attach files automatically. After checkout opens WhatsApp, attach your photo there if needed.</div>
+    <textarea class="textarea" id="custNotes" placeholder="Notes (model, vest, size, delivery address, etc.)"></textarea>
+    <button class="btn primary" id="cartCheckout">Order on WhatsApp</button>
+    <button class="btn" id="cartClear">Clear cart</button>
+    <div class="note">Tip: WhatsApp checkout is free and fast.</div>
+  </div>
+</aside>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobileBar">
+  <div class="mobileBarIn">
+    <div style="font-weight:900;">Order / Support</div>
+    <a class="btn primary" style="padding:12px 14px;border-radius:16px;" target="_blank" rel="noreferrer"
+       href="https://wa.me/201113336454?text=Hello%20I%20want%20to%20order%20from%20YM%20Equestrian">
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<div id="toast" class="toast">Added</div>
+
+
+<!-- CHAT -->
+<button class="chatBtn" id="chatBtn" title="Chat">
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v11H7l-3 3V4zm3 5h10v2H7V9zm0-3h10v2H7V6z"/></svg>
+</button>
+<div class="chat" id="chat">
+  <div class="chatHead">
+    <div>
+      <div class="chatTitle">YM Assistant</div>
+      <div class="note">Ask about cartridge compatibility, delivery, prices…</div>
+    </div>
+    <button class="btn small" id="chatClose">Close</button>
+  </div>
+  <div class="chatBody" id="chatBody"></div>
+  <div class="chatFoot">
+    <input class="input" id="chatInput" placeholder="Type your question..."/>
+    <button class="btn primary" id="chatSend">Send</button>
+  </div>
+</div>
+
+
+<!-- COOKIE -->
+<div class="cookie" id="cookie">
+  <div class="cookieRow">
+    <div class="cookieText">
+      We use essential cookies to remember your cart and improve your experience.
+      By using this site, you agree to this.
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+      <a class="btn" href="policies.html">Policies</a>
+      <button class="btn primary" id="cookieOk">OK</button>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footerIn">
+    <div>© <span id="y"></span> YM Equestrian • Delivery all over Egypt 🇪🇬</div>
+    <div class="footerLinks">
+      <a href="faq.html">FAQ</a>
+      <a href="policies.html">Policies</a>
+      <a data-nav href="contact.html">Support</a>
+
+</div>
+    <div class="socialRow" id="socialFooter"></div>
+  </div>
+</footer>
+
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

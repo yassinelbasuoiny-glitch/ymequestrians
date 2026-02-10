@@ -1,0 +1,12 @@
+# Pretty URLs (optional)
+#/shop -> /shop.html
+/shop      /shop.html      301
+/categories /categories.html 301
+/about     /about.html     301
+/contact   /contact.html   301
+/faq       /faq.html       301
+/policies  /policies.html  301
+/product   /product.html   301
+
+/* /404.html 404
+/qr      /qr.html      301

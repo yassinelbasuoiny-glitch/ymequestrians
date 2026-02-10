@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Page not found | YM Equestrian</title>
+  <link rel="icon" href="favicon.svg"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bgFX" aria-hidden="true">
+  <div class="blob"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<div class="topbar">
+  <div class="navwrap">
+    <div class="brand">
+      <img class="logoImg" src="assets/logo.png" alt="YM Equestrian logo">
+      <div>
+        <div class="brandTitle">YM Equestrian</div>
+        <div class="brandSub">404</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a data-nav href="index.html" class="active">Home</a>
+      <a data-nav href="shop.html">Shop</a>
+      <a data-nav href="contact.html">Contact</a>
+      <button class="btn pill" onclick="location.href='index.html'">Go home</button>
+    </nav>
+  </div>
+</div>
+
+<div class="promo" id="urgency"><div class="promoIn">
+  <span>🔥 Limited stock this week — order early to reserve</span>
+    <span>✨ Delivery all over Egypt 🇪🇬</span>
+  <span>⚡ Fast WhatsApp confirmation</span>
+  <span>🛡️ Bold. Be Safe. Be YM.</span>
+</div></div>
+
+<main class="container pageFade">
+  <section class="hero">
+    <h1>Page not found</h1>
+    <p>The page you’re looking for doesn’t exist. Use the buttons below.</p>
+    <div class="heroRow">
+      <a data-nav class="btn primary" href="index.html">Back to home</a>
+      <a data-nav class="btn" href="shop.html">Go to shop</a>
+      <a class="btn" target="_blank" rel="noreferrer" href="https://wa.me/201113336454">WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+
+<!-- CHAT -->
+<button class="chatBtn" id="chatBtn" title="Chat">
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v11H7l-3 3V4zm3 5h10v2H7V9zm0-3h10v2H7V6z"/></svg>
+</button>
+<div class="chat" id="chat">
+  <div class="chatHead">
+    <div>
+      <div class="chatTitle">YM Assistant</div>
+      <div class="note">Ask about cartridge compatibility, delivery, prices…</div>
+    </div>
+    <button class="btn small" id="chatClose">Close</button>
+  </div>
+  <div class="chatBody" id="chatBody"></div>
+  <div class="chatFoot">
+    <input class="input" id="chatInput" placeholder="Type your question..."/>
+    <button class="btn primary" id="chatSend">Send</button>
+  </div>
+</div>
+
+</body>
+</html>
